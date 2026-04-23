@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Copy Program</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body style="margin:0; background:#0f172a; color:white; font-family:sans-serif; display:flex; justify-content:center; align-items:center; height:100vh; flex-direction:column;">
+
+<h2>📋 Tap to Copy</h2>
+
+<div onclick="copyText()" style="
+  background:#1e293b;
+  padding:20px;
+  border-radius:15px;
+  font-size:40px;
+  cursor:pointer;
+  box-shadow:0 0 20px rgba(0,0,0,0.5);
+  transition:0.3s;
+">
+  📋
+</div>
+
+<p id="status" style="margin-top:15px;color:#38bdf8;"></p>
+
+<script>
+function copyText() {
+  const text = `import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+from sklearn.datasets import load_iris
+
+data = load_iris()
+X = data.data[:, :2]
+
+k = 3
+kmeans = KMeans(n_clusters=k, random_state=42)
+kmeans.fit(X)
+
+labels = kmeans.labels_
+centroids = kmeans.cluster_centers_
+
+print("Centroids:\n", centroids)
+
+wcss = kmeans.inertia_
+print("WCSS (Inertia) for K =", k, ":", wcss)
+
+K_values = range(1, 10)
+wcss_values = []
+
+print("\nWCSS for different K values:\n")
+for k in K_values:
+    kmeans = KMeans(n_clusters=k, random_state=42)
+    kmeans.fit(X)
+    wcss = kmeans.inertia_
+    wcss_values.append(wcss)
+    print("K =", k, "-> WCSS =", wcss)
+
+plt.figure()
+plt.plot(K_values, wcss_values, marker='o')
+plt.title("Elbow Method")
+plt.xlabel("Number of Clusters (K)")
+plt.ylabel("WCSS (Inertia)")
+plt.grid()
+plt.show()
+
+plt.figure()
+plt.scatter(X[:, 0], X[:, 1], c=labels)
+plt.scatter(centroids[:, 0], centroids[:, 1], marker='X')
+plt.title("K-Means Clustering (K=3)")
+plt.xlabel("Feature 1")
+plt.ylabel("Feature 2")
+plt.grid()
+plt.show()`;
+
+  navigator.clipboard.writeText(text).then(() => {
+    document.getElementById("status").innerText = "✅ Copied!";
+  }).catch(() => {
+    document.getElementById("status").innerText = "❌ Failed to copy";
+  });
+}
+</script>
+
+</body>
+</html>
